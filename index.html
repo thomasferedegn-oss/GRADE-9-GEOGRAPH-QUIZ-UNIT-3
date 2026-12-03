@@ -1,0 +1,1659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grade 9 Geography – Unit Three Interactive Assessment</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Ethiopic for crisp Amharic rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Ethiopic', sans-serif;
+    }
+    .amharic-text {
+      font-family: 'Noto Sans Ethiopic', 'Inter', sans-serif;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.15); opacity: 0; }
+      100% { transform: scale(0.95); opacity: 0; }
+    }
+    .speaking-ring::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 2px solid #059669;
+      animation: pulseRing 1.5s infinite;
+    }
+    .custom-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col selection:bg-emerald-100 selection:text-emerald-950">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white flex items-center justify-center font-bold shadow-md">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Grade 9 Geography</h1>
+          <p class="text-xs text-slate-500 font-medium">Unit Three: Natural Resource Base of Ethiopia (40 Items)</p>
+        </div>
+      </div>
+
+      <!-- Right Controls: Dedicated British Female Narrator & Teacher Dashboard -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Narrator Toggle & Replay Controls -->
+        <div class="flex items-center bg-slate-100 rounded-xl p-1 border border-slate-200">
+          <button id="narratorToggleBtn" onclick="toggleNarratorAuto()" title="Toggle Auto-Narration (British Female Voice)"
+            class="relative flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-emerald-600 text-white shadow-sm">
+            <svg id="speakerIcon" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+            <span class="hidden sm:inline">UK Narrator:</span>
+            <span id="narratorStatusText">ON</span>
+          </button>
+          <button id="replayAudioBtn" onclick="narrateCurrentContext()" title="Read Current Screen Aloud"
+            class="ml-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 hover:bg-white hover:text-emerald-700 transition-all flex items-center gap-1">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span class="hidden md:inline">Listen</span>
+          </button>
+        </div>
+
+        <!-- Teacher Dashboard Button -->
+        <button onclick="openTeacherModal()"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-900 text-white transition-all shadow-sm">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+          </svg>
+          <span>Teacher Dashboard</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Custom Inline Alert Banner (Never uses browser alert()) -->
+    <div id="customAlert" class="hidden mb-6 rounded-2xl border p-4 flex items-start justify-between gap-3 transition-all shadow-sm">
+      <div class="flex items-start gap-3">
+        <span id="customAlertIcon" class="mt-0.5"></span>
+        <div>
+          <h4 id="customAlertTitle" class="text-sm font-bold"></h4>
+          <p id="customAlertMsg" class="text-xs sm:text-sm mt-0.5"></p>
+        </div>
+      </div>
+      <button onclick="hideAlert()" class="text-slate-400 hover:text-slate-600 p-1">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- =====================================================================
+         VIEW 1: WELCOME & STUDENT IDENTIFICATION SCREEN
+    ====================================================================== -->
+    <section id="welcomeSection" class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-emerald-700 via-teal-700 to-emerald-800 px-6 sm:px-10 py-8 text-white">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide uppercase mb-3">
+          <span>Interactive Assessment</span>
+          <span>•</span>
+          <span>Bilingual Feedback (EN / አማርኛ)</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Unit Three: Natural Resource Base of Ethiopia</h2>
+        <p class="text-emerald-100 text-sm sm:text-base mt-2 max-w-2xl leading-relaxed">
+          Evaluate your understanding of Ethiopia's renewable and non-renewable resources, drainage systems, lakes and rivers, major soil types, mineral resources, and biotic wildlife across 40 comprehensive items.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Student Identification Form -->
+        <div class="lg:col-span-7 space-y-5">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900">Student Identification</h3>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">Enter your Full Name and Student ID Number below to unlock the assessment.</p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label for="studentNameInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Full Name <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="studentNameInput" placeholder="e.g., Tigist Alemu"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all text-sm sm:text-base" />
+            </div>
+
+            <div>
+              <label for="studentIdInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+                Student ID Number <span class="text-rose-500">*</span>
+              </label>
+              <input type="text" id="studentIdInput" placeholder="e.g., GEO-9014"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all text-sm sm:text-base" />
+            </div>
+          </div>
+
+          <!-- Voice Status Pill -->
+          <div class="flex items-center justify-between bg-emerald-50/70 border border-emerald-200/80 rounded-xl px-4 py-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              <span class="text-xs sm:text-sm font-medium text-slate-700">
+                Dedicated Narrator: <strong id="selectedVoiceLabel" class="text-emerald-800">British English Female</strong>
+              </span>
+            </div>
+            <button type="button" onclick="testNarratorVoice()" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 underline">
+              Test Voice
+            </button>
+          </div>
+
+          <div class="pt-2">
+            <button id="startQuizBtn" onclick="startQuiz()"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-base shadow-lg shadow-emerald-200 transition-all flex items-center justify-center gap-2.5">
+              <span>Start Quiz</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Assessment Rules & Features Card -->
+        <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-6 border border-slate-200/80 space-y-4">
+          <h4 class="text-sm font-bold uppercase tracking-wider text-slate-700">Assessment Guidelines</h4>
+          <ul class="space-y-3 text-xs sm:text-sm text-slate-600">
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">1</span>
+              <span><strong>40 Comprehensive Items:</strong> Covers Sections 3.1 through 3.6 of Unit Three completely.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">2</span>
+              <span><strong>Irreversible Instant Feedback:</strong> Clicking any option locks your answer immediately, flags errors, and highlights the correct choice.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-teal-100 text-teal-800 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">3</span>
+              <span><strong>Bilingual Explanations:</strong> Every item includes detailed explanations in both <strong>English</strong> and <strong>Amharic (አማርኛ)</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">4</span>
+              <span><strong>Navigation &amp; Email Report:</strong> Use Back, Skip/Jump Next, and submit your final graded score directly to your teacher.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 2: ACTIVE QUIZ INTERFACE
+    ====================================================================== -->
+    <section id="quizSection" class="hidden space-y-6">
+
+      <!-- Top Progress & Student Info Bar -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2 text-xs sm:text-sm">
+            <span class="font-bold text-slate-900" id="displayStudentName">Student</span>
+            <span class="text-slate-400">|</span>
+            <span class="font-mono text-emerald-700 font-semibold" id="displayStudentId">ID</span>
+          </div>
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-semibold">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">
+              Score: <span id="liveScoreCounter">0</span> / 40
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 border border-teal-200">
+              Answered: <span id="answeredCounter">0</span> / 40
+            </span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+          <div id="progressBarFill" class="bg-gradient-to-r from-emerald-600 to-teal-500 h-full rounded-full transition-all duration-300" style="width: 2.5%;"></div>
+        </div>
+
+        <!-- Quick Question Jump Grid -->
+        <div class="mt-4 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Question Navigator (Click to Jump)</span>
+            <div class="flex items-center gap-3 text-[11px] text-slate-500">
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Correct</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Wrong</span>
+              <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> Skipped</span>
+            </div>
+          </div>
+          <div id="questionNavGrid" class="grid grid-cols-10 sm:grid-cols-20 gap-1.5">
+            <!-- 40 pill buttons injected by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 transition-all">
+        <!-- Question Metadata Badge -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2">
+            <span id="questionNumberBadge" class="px-3.5 py-1 rounded-full bg-emerald-600 text-white text-xs sm:text-sm font-bold">
+              Question 1 of 40
+            </span>
+            <span id="lessonTagBadge" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">
+              Section 3.1
+            </span>
+            <span id="lockStatusBadge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-semibold items-center gap-1">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+              </svg>
+              Answer Locked
+            </span>
+          </div>
+
+          <button onclick="readCurrentQuestion()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+            <span>Read Question</span>
+          </button>
+        </div>
+
+        <!-- Question Text -->
+        <h3 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-relaxed mb-6">
+          <!-- Question stem injected here -->
+        </h3>
+
+        <!-- Clickable Option Buttons Container -->
+        <div id="optionsContainer" class="grid gap-3.5">
+          <!-- Option buttons injected dynamically (1-row 4-col for short options, 2-row 2-col for long options) -->
+        </div>
+
+        <!-- Instant Feedback & Bilingual Explanation Box -->
+        <div id="feedbackBox" class="hidden mt-6 rounded-2xl border-2 p-5 sm:p-6 transition-all">
+          <div class="flex items-start gap-3">
+            <div id="feedbackIcon" class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 mt-0.5"></div>
+            <div class="flex-1 space-y-3">
+              <div>
+                <h4 id="feedbackHeading" class="text-base sm:text-lg font-extrabold"></h4>
+                <p id="feedbackSubheading" class="text-xs sm:text-sm font-medium mt-0.5"></p>
+              </div>
+
+              <!-- English Explanation -->
+              <div class="bg-white/85 rounded-xl p-4 border border-slate-200/70">
+                <div class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-1">Explanation (English)</div>
+                <p id="explanationEnglish" class="text-sm text-slate-700 leading-relaxed"></p>
+              </div>
+
+              <!-- Amharic Explanation -->
+              <div class="bg-white/85 rounded-xl p-4 border border-slate-200/70">
+                <div class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1 amharic-text">ማብራሪያ (አማርኛ)</div>
+                <p id="explanationAmharic" class="text-sm text-slate-800 leading-relaxed amharic-text"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation Controls: Back, Jump Next / Skip, and Submit -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <button id="backBtn" onclick="goPrevious()"
+          class="px-5 py-3 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-slate-700 font-semibold text-sm flex items-center gap-2 transition-all">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Back</span>
+        </button>
+
+        <div class="flex items-center gap-3 ml-auto">
+          <button id="skipBtn" onclick="skipQuestion()"
+            class="px-5 py-3 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-sm flex items-center gap-2 transition-all">
+            <span>Skip</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 5l7 7-7 7M5 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <button id="nextBtn" onclick="goNext()"
+            class="px-6 py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm flex items-center gap-2 shadow-sm transition-all">
+            <span>Jump Next</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <button id="submitQuizBtn" onclick="submitQuiz()"
+            class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center gap-2 shadow-md shadow-emerald-200 transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Submit Quiz</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 3: FINAL AUTO-GRADED RESULTS & EMAIL SUBMISSION
+    ====================================================================== -->
+    <section id="resultsSection" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-emerald-600 to-teal-700 px-6 sm:px-10 py-8 text-white text-center">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-2">
+            Assessment Completed &amp; Auto-Graded
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold" id="resultStudentBanner">Student Score Summary</h2>
+          <p class="text-emerald-100 text-sm mt-1" id="resultIdBanner">ID: ---</p>
+        </div>
+
+        <div class="p-6 sm:p-10">
+          <!-- Score Metrics Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+            <div class="bg-slate-50 rounded-2xl p-4 text-center border border-slate-200">
+              <div class="text-xs font-semibold text-slate-500 uppercase">Final Score</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-teal-700 mt-1" id="finalScoreText">0 / 40</div>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-4 text-center border border-slate-200">
+              <div class="text-xs font-semibold text-slate-500 uppercase">Percentage</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1" id="finalPercentText">0%</div>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-4 text-center border border-slate-200">
+              <div class="text-xs font-semibold text-slate-500 uppercase">Grade / Status</div>
+              <div class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-1" id="finalGradeText">--</div>
+            </div>
+            <div class="bg-slate-50 rounded-2xl p-4 text-center border border-slate-200">
+              <div class="text-xs font-semibold text-slate-500 uppercase">Unanswered</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1" id="finalSkippedText">0</div>
+            </div>
+          </div>
+
+          <!-- Send Score via Email Action Card -->
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 sm:p-6 mb-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 class="text-base font-bold text-emerald-950">Send Official Score Report to Teacher</h3>
+              <p class="text-xs sm:text-sm text-emerald-800 mt-0.5">
+                Recipient: <span class="font-mono font-semibold underline">mesayferedegn2@gmail.com</span>
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+              <button onclick="sendScoreViaEmail()"
+                class="flex-1 sm:flex-initial px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-200 flex items-center justify-center gap-2 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <span>Send Score via Email</span>
+              </button>
+              <button onclick="copyReportToClipboard()"
+                class="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-sm transition-all">
+                Copy Summary
+              </button>
+            </div>
+          </div>
+
+          <!-- Secondary Actions -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200">
+            <button onclick="openTeacherModal()"
+              class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm transition-all">
+              View Teacher Summary Dashboard
+            </button>
+            <button onclick="restartQuiz()"
+              class="px-5 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition-all">
+              New Student Attempt
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Full Item-by-Item Review Accordion -->
+      <div class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <h3 class="text-lg font-bold text-slate-900 mb-4">Complete Item-by-Item Review &amp; Bilingual Explanations</h3>
+        <div id="reviewListContainer" class="space-y-4">
+          <!-- Populated on submission -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       TEACHER RESULTS SUMMARY DASHBOARD MODAL
+  ====================================================================== -->
+  <div id="teacherModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <div>
+            <h3 class="text-base sm:text-lg font-bold">Teacher Summary Dashboard</h3>
+            <p class="text-xs text-slate-400">Grade 9 Geography Unit 3 Records • Teacher Email: mesayferedegn2@gmail.com</p>
+          </div>
+        </div>
+        <button onclick="closeTeacherModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1 space-y-5">
+        <!-- Aggregate Stats -->
+        <div class="grid grid-cols-3 gap-4">
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-500">Total Examinees</div>
+            <div id="dashTotalStudents" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-500">Class Average</div>
+            <div id="dashAvgScore" class="text-2xl font-extrabold text-teal-600 mt-1">0%</div>
+          </div>
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <div class="text-xs font-semibold text-slate-500">Highest Score</div>
+            <div id="dashHighScore" class="text-2xl font-extrabold text-emerald-600 mt-1">0 / 40</div>
+          </div>
+        </div>
+
+        <!-- Results Table -->
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                  <th class="py-3 px-4 font-bold">#</th>
+                  <th class="py-3 px-4 font-bold">Student Full Name</th>
+                  <th class="py-3 px-4 font-bold">ID Number</th>
+                  <th class="py-3 px-4 font-bold">Score</th>
+                  <th class="py-3 px-4 font-bold">Percentage</th>
+                  <th class="py-3 px-4 font-bold">Status</th>
+                  <th class="py-3 px-4 font-bold">Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="teacherTableBody" class="divide-y divide-slate-200 text-sm">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="exportTeacherCSV()"
+          class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold transition-all">
+          Export Results (CSV)
+        </button>
+        <button onclick="closeTeacherModal()"
+          class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-semibold transition-all">
+          Close Dashboard
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
+    Grade 9 Geography • Unit Three: Natural Resource Base of Ethiopia • Interactive Self-Grading Assessment
+  </footer>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC & 40-ITEM BILINGUAL QUESTION BANK
+  ====================================================================== -->
+  <script>
+    // Complete 40 Multiple-Choice Questions from Grade 9 Geography Unit 3 with English & Amharic Explanations
+    const quizData = [
+      {
+        id: 1,
+        lesson: "Section 3.1: Meaning of Natural Resources",
+        question: "How are renewable natural resources distinguished from non-renewable natural resources?",
+        options: [
+          "A. Renewable resources can be replenished by nature, whereas non-renewable resources cannot be regenerated and exist in limited amounts",
+          "B. Renewable resources consist exclusively of metallic minerals, whereas non-renewable resources include plants and animals",
+          "C. Renewable resources are formed only during the Precambrian era, whereas non-renewable resources form continuously",
+          "D. Renewable resources are completely unaffected by human population growth, whereas non-renewable resources are inexhaustible"
+        ],
+        correct: 0,
+        explanationEn: "Renewable resources (such as plants, animals, soil, water, geothermal, wind, and solar energy) can be replenished naturally over time, whereas non-renewable resources (such as minerals, coal, crude oil, and natural gas) exist in finite quantities and cannot be regenerated once exhausted.",
+        explanationAm: "ታዳሽ የተፈጥሮ ሀብቶች (እንደ ዕፅዋት፣ እንስሳት፣ አፈር፣ ውኃ፣ የፀሐይና የንፋስ ኃይል) በተፈጥሮ ሊተኩ የሚችሉ ሲሆኑ፣ ታዳሽ ያልሆኑ ሀብቶች (እንደ ማዕድናት፣ የድንጋይ ከሰል፣ ድፍድፍ ዘይትና የተፈጥሮ ጋዝ) በውስን መጠን የሚገኙና ካለቁ በተፈጥሮ ዳግም የማይተኩ ናቸው።"
+      },
+      {
+        id: 2,
+        lesson: "Section 3.1: Meaning of Natural Resources",
+        question: "Which of the following is classified as a non-renewable natural resource?",
+        options: ["A. Geothermal energy", "B. Natural gas", "C. Solar radiation", "D. Wind energy"],
+        correct: 1,
+        explanationEn: "Natural gas, along with crude oil, coal, and metallic/non-metallic minerals, is classified as a non-renewable resource because it cannot be regenerated naturally within a human timescale.",
+        explanationAm: "የተፈጥሮ ጋዝ (Natural gas) ከድፍድፍ ዘይት፣ ከድንጋይ ከሰልና ከማዕድናት ጋር ታዳሽ ካልሆኑ የተፈጥሮ ሀብቶች የሚመደብ ሲሆን አንዴ ጥቅም ላይ ከዋለ በተፈጥሮ አይተካም።"
+      },
+      {
+        id: 3,
+        lesson: "Section 3.2: Drainage Systems of Ethiopia",
+        question: "Which geological era's structural events are primarily responsible for shaping Ethiopia's present drainage patterns and systems?",
+        options: [
+          "A. The Precambrian Era",
+          "B. The Paleozoic Era",
+          "C. The Cenozoic Era",
+          "D. The Mesozoic Era"
+        ],
+        correct: 2,
+        explanationEn: "Ethiopia's present drainage patterns and systems resulted from major structural and tectonic events—such as uplifting, trappean lava flows, and Rift Valley faulting—that occurred during the Cenozoic Era.",
+        explanationAm: "የኢትዮጵያ የአሁኑ የወንዞች ተፋሰስ ሥርዓት የተፈጠረው በሴኖዞይክ ዘመን (Cenozoic Era) በተከሰቱ የመሬት መነሳት፣ የእሳተ ገሞራ ፍንዳታ እና የስምጥ ሸለቆ መፈጠር ሂደቶች ነው።"
+      },
+      {
+        id: 4,
+        lesson: "Section 3.2: Drainage Systems of Ethiopia",
+        question: "Approximately what percentage of Ethiopia's total annual water discharge is contributed by the Western (Mediterranean Sea) Drainage System?",
+        options: ["A. 18%", "B. 32%", "C. 44%", "D. 60%"],
+        correct: 3,
+        explanationEn: "The Western (Mediterranean Sea) Drainage System—comprising the Tekezze, Abbay, and Baro-Akobo basins—is the largest in Ethiopia and accounts for about 60% of the country's total annual water discharge.",
+        explanationAm: "ምዕራባዊው (የሜዲትራኒያን ባሕር) የተፋሰስ ሥርዓት ተከዜን፣ ዓባይንና ባሮ-አኮቦን የሚያጠቃልል ሲሆን ከኢትዮጵያ ዓመታዊ የውኃ ፍሰት ውስጥ 60 በመቶውን ይሸፍናል።"
+      },
+      {
+        id: 5,
+        lesson: "Section 3.2: Drainage Systems of Ethiopia",
+        question: "Which statement accurately describes the course and destination of the Wabe Shebelle River?",
+        options: [
+          "A. It is the longest river in Ethiopia and terminates at the Benadir coast of Somalia without reaching the Indian Ocean",
+          "B. It originates in the Gojjam plateau and flows northwest into Sudan to join the White Nile",
+          "C. It flows along the Great Rift Valley and ends in the salty Lake Abbe on the Djibouti border",
+          "D. It joins the Dawa River at the Ethio-Somalia border and empties directly into the Red Sea"
+        ],
+        correct: 0,
+        explanationEn: "Although Wabe Shebelle is Ethiopia's longest river (2,000 km total length), its water disappears into the sands of the Benadir coast in Somalia before reaching the Indian Ocean.",
+        explanationAm: "ዋቢ ሸበሌ በርዝመቱ የኢትዮጵያ ረጅሙ ወንዝ (2,000 ኪ.ሜ) ቢሆንም ሕንድ ውቅያኖስ ሳይደርስ ሶማሊያ ውስጥ ቤናዲር በተባለው የባሕር ዳርቻ አሸዋ ውስጥ ሰርጎ ይቀራል።"
+      },
+      {
+        id: 6,
+        lesson: "Section 3.2: Drainage Systems of Ethiopia",
+        question: "What new name does the River Genale acquire after joining the Dawa River at the Ethio-Somalia border?",
+        options: ["A. River Sobat", "B. River Juba", "C. River Atbara", "D. River Blue Nile"],
+        correct: 1,
+        explanationEn: "When the River Genale flows southeast and meets the Dawa River along the Ethio-Somalia border, it becomes known as the River Juba and empties into the Indian Ocean.",
+        explanationAm: "የገናሌ ወንዝ ወደ ደቡብ ምሥራቅ ፈሶ በኢትዮጵያና በሶማሊያ ድንበር ላይ ከዳዋ ወንዝ ጋር ሲቀላቀል ስሙ ተቀይሮ ጁባ ወንዝ (River Juba) በመባል ወደ ሕንድ ውቅያኖስ ይገባል።"
+      },
+      {
+        id: 7,
+        lesson: "Section 3.2: Drainage Systems of Ethiopia",
+        question: "Why is the Awash River basin considered the most utilized river basin in the Rift Valley drainage system?",
+        options: [
+          "A. Because it is the only navigable river in Ethiopia for large ocean-going vessels",
+          "B. Because it has the largest catchment area and highest water volume in the country",
+          "C. Because it crosses flat plains for hundreds of kilometers, making it highly suitable for major irrigation schemes",
+          "D. Because its entire course from its source near Ginchi to Lake Abbe lies outside the Rift Valley"
+        ],
+        correct: 2,
+        explanationEn: "The Awash River crosses extensive flat alluvial plains in the Rift Valley for hundreds of kilometers, making it ideal for large-scale irrigation schemes and hydroelectric generation.",
+        explanationAm: "የአዋሽ ወንዝ በስምጥ ሸለቆ ውስጥ ለብዙ መቶ ኪሎ ሜትሮች ሰፊና ለም ሜዳማ ቦታዎችን አቋርጦ ስለሚያልፍ ለትላልቅ የመስኖ እርሻ ልማቶች እጅግ ምቹና በስፋት ጥቅም ላይ የዋለ ነው።"
+      },
+      {
+        id: 8,
+        lesson: "Section 3.3: Water Resources of Ethiopia",
+        question: "Which African country ranks first in water resource potential, just ahead of Ethiopia?",
+        options: [
+          "A. Egypt",
+          "B. Sudan",
+          "C. Nigeria",
+          "D. Democratic Republic of Congo"
+        ],
+        correct: 3,
+        explanationEn: "Known as the 'Water Tower of Northeastern Africa,' Ethiopia ranks second in Africa in terms of water resource potential, trailing only the Democratic Republic of Congo.",
+        explanationAm: "'የሰሜን ምሥራቅ አፍሪካ የውኃ ማማ' በመባል የምትታወቀው ኢትዮጵያ በአፍሪካ ባላት የውኃ ሀብት ክምችት ከዲሞክራቲክ ሪፐብሊክ ኮንጎ ቀጥላ ሁለተኛ ደረጃ ላይ ትገኛለች።"
+      },
+      {
+        id: 9,
+        lesson: "Section 3.3: Water Resources of Ethiopia",
+        question: "Which combination best summarizes the general characteristics of Ethiopian rivers?",
+        options: [
+          "A. Seasonal fluctuation in water volume, steep profiles, rapids and waterfalls, and deep gorges",
+          "B. Constant year-round water volume, gentle gradients, and absence of waterfalls or gorges",
+          "C. Broad navigable channels throughout their courses and flow from lowlands toward central plateaus",
+          "D. Uniform discharge across all seasons and confinement strictly within Ethiopia's domestic borders"
+        ],
+        correct: 0,
+        explanationEn: "Ethiopian rivers are characterized by marked seasonal volume fluctuations, steep longitudinal profiles, numerous rapids and waterfalls, deep steep-sided gorges, and transboundary courses.",
+        explanationAm: "የኢትዮጵያ ወንዞች በየወቅቱ የሚለዋወጥ የውኃ መጠን፣ ቁልቁለታማ ፍሰት፣ ፏፏቴዎችና ገደላማ ሸለቆዎች ያሏቸው እንዲሁም ድንበር ተሻጋሪ መሆናቸው ዋነኛ መገለጫዎቻቸው ናቸው።"
+      },
+      {
+        id: 10,
+        lesson: "Section 3.3: Water Resources of Ethiopia",
+        question: "What name is given to the River Tekezze after it crosses the border into Sudan?",
+        options: ["A. River Sobat", "B. River Atbara", "C. River Juba", "D. River Dinder"],
+        correct: 1,
+        explanationEn: "After flowing out of northern Ethiopia into Sudan, the River Tekezze is renamed River Atbara (while Abbay becomes Blue Nile and Baro becomes Sobat).",
+        explanationAm: "የተከዜ ወንዝ የኢትዮጵያን ድንበር አቋርጦ ወደ ሱዳን ሲገባ አትባራ ወንዝ (River Atbara) ተብሎ ይጠራል።"
+      },
+      {
+        id: 11,
+        lesson: "Section 3.3: Water Resources of Ethiopia",
+        question: "How was Lake Tana formed during the Quaternary Period?",
+        options: [
+          "A. An explosive volcano blew open a mountain peak, leaving a deep crater filled by rainwater",
+          "B. Tectonic faulting created a deep graben along the floor of the central Rift Valley",
+          "C. A sheet of flowing lava dammed up a shallow surface depression between the Gojjam and Gondar Massifs",
+          "D. Glacial erosion carved a deep basin that was subsequently filled by melting mountain ice"
+        ],
+        correct: 2,
+        explanationEn: "Lake Tana is a highland watershed lake formed during the Quaternary Period when a sheet of flowing volcanic lava dammed a shallow depression between the Gojjam and Gondar Massifs.",
+        explanationAm: "ጣና ሐይቅ በኳተርነሪ ክፍለ-ዘመን የፈሰሰ የእሳተ ገሞራ ላቫ በጎጃም እና በጎንደር ተራራማ ቦታዎች መካከል የነበረውን ዝቅተኛ ሥፍራ በመገደቡ የተፈጠረ የተፋሰስ ሐይቅ ነው።"
+      },
+      {
+        id: 12,
+        lesson: "Section 3.3: Water Resources of Ethiopia",
+        question: "Which of the following is the deepest lake in Ethiopia with a maximum depth of 266 meters?",
+        options: ["A. Lake Tana", "B. Lake Langano", "C. Lake Hashenge", "D. Lake Shalla"],
+        correct: 3,
+        explanationEn: "Lake Shalla, located in the Rift Valley, is Ethiopia's deepest lake with a maximum depth of 266 meters.",
+        explanationAm: "በስምጥ ሸለቆ ውስጥ የሚገኘው ሻላ ሐይቅ 266 ሜትር ጥልቀት ያለው ሲሆን በኢትዮጵያ እጅግ ጥልቁ ሐይቅ ነው።"
+      },
+      {
+        id: 13,
+        lesson: "Section 3.3: Water Resources of Ethiopia",
+        question: "Which lake is the shallowest among the major Ethiopian lakes, having a maximum depth of only 4 meters?",
+        options: ["A. Lake Ziway", "B. Lake Abbaya", "C. Lake Chamo", "D. Lake Hawassa"],
+        correct: 0,
+        explanationEn: "Lake Ziway (Danbal) has a surface area of 434 km² and a maximum depth of only 4 meters, making it the shallowest of Ethiopia's major lakes.",
+        explanationAm: "ዝዋይ (ደንበል) ሐይቅ ከፍተኛው ጥልቀቱ 4 ሜትር ብቻ በመሆኑ ከኢትዮጵያ ዋና ዋና ሐይቆች መካከል በጣም ጥልቀት የሌለው (Shallowest) ሐይቅ ነው።"
+      },
+      {
+        id: 14,
+        lesson: "Section 3.3: Water Resources of Ethiopia",
+        question: "Which Ethiopian river is the only one used for water transport (navigation)?",
+        options: ["A. River Awash", "B. River Baro", "C. River Abbay", "D. River Tekezze"],
+        correct: 1,
+        explanationEn: "Due to steep profiles, rapids, and seasonal fluctuations, most Ethiopian rivers are unsuitable for navigation; the River Baro in the southwest is the only navigable river in Ethiopia.",
+        explanationAm: "አብዛኞቹ የኢትዮጵያ ወንዞች ገደላማና ፏፏቴ የበዛባቸው በመሆናቸው ለመርከብ ወይም ለጀልባ ጉዞ አይመቹም፤ በሀገሪቱ ለውኃ ትራንስፖርት የሚያገለግለው ብቸኛው ወንዝ ባሮ ነው።"
+      },
+      {
+        id: 15,
+        lesson: "Section 3.3: Water Resources of Ethiopia",
+        question: "Which hydroelectric power (H.E.P.) plant is located on the Wabe Shebelle River?",
+        options: [
+          "A. Gilgel Gibe",
+          "B. Fincha",
+          "C. Melka Wakena",
+          "D. Koysha"
+        ],
+        correct: 2,
+        explanationEn: "The Melka Wakena hydroelectric power station is built on the upper course of the Wabe Shebelle River.",
+        explanationAm: "የመልካ ዋከና የኤሌክትሪክ ኃይል ማመንጫ ጣቢያ የተገነባው በዋቢ ሸበሌ ወንዝ ላይ ነው።"
+      },
+      {
+        id: 16,
+        lesson: "Section 3.4: Major Soil Types of Ethiopia",
+        question: "How do climatic conditions directly influence the process of soil formation in Ethiopia?",
+        options: [
+          "A. By supplying the original parent rock material through volcanic eruptions",
+          "B. By determining the steepness of mountain slopes and causing tectonic uplift",
+          "C. By adding organic humus directly from decomposed tree roots and leaves",
+          "D. By controlling the speed of weathering, moisture levels, and the activity of soil bacteria"
+        ],
+        correct: 3,
+        explanationEn: "Climate governs the rate and nature of rock weathering, provides moisture necessary for chemical reactions, and regulates temperature conditions required for soil bacteria to decompose organic matter.",
+        explanationAm: "የአየር ንብረት የአለቶችን የመፈርፈር ፍጥነት፣ የአፈር እርጥበት መጠንን እና ብስባሽ የሚያዘጋጁ የአፈር ውስጥ ባክቴሪያዎችን እንቅስቃሴ በመቆጣጠር ለአፈር መፈጠር ወሳኝ ሚና ይጫወታል።"
+      },
+      {
+        id: 17,
+        lesson: "Section 3.4: Major Soil Types of Ethiopia",
+        question: "What characterizes the soils formed in the southeastern lowlands of Ethiopia where sedimentary rocks are the parent material?",
+        options: [
+          "A. They lack humus and are low in nitrogen, but are rich in phosphorus and potash",
+          "B. They have deep red basaltic profiles with high levels of iron and aluminum",
+          "C. They are very shallow, saline-dominated soils derived from dried-out lake beds",
+          "D. They are fertile alluvial soils continuously nourished by volcanic river sediments"
+        ],
+        correct: 0,
+        explanationEn: "In Ethiopia's southeastern lowlands where sedimentary rocks form the parent material, the resulting soils lack organic humus and nitrogen but contain abundant phosphorus and potash.",
+        explanationAm: "በደቡብ ምሥራቅ ኢትዮጵያ ቆላማ አካባቢዎች ከደለል አለቶች የተፈጠሩ አፈሮች ብስባሽ (Humus) እና ናይትሮጅን ቢያንሳቸውም በፎስፈረስና በፖታሽ የበለጸጉ ናቸው።"
+      },
+      {
+        id: 18,
+        lesson: "Section 3.4: Major Soil Types of Ethiopia",
+        question: "Why are Nithosols (Red Basaltic Soils) the most widely cultivated soil type in Ethiopia?",
+        options: [
+          "A. Because they have a high clay content that retains stagnant water throughout the dry season",
+          "B. Because they are deep, friable, have a stable structure, and are ideal for coffee, enset, and cereals",
+          "C. Because they are young, coarse-textured soils found mainly in arid lowland plains",
+          "D. Because they are rich in soluble salts and require no rainfall for crop production"
+        ],
+        correct: 1,
+        explanationEn: "Covering about 12% of Ethiopia in high-rainfall highland areas, Nithosols are mature, deep, friable, and structurally stable, making them ideal for cultivating coffee, enset, and cereals.",
+        explanationAm: "ኒቶሶልስ (ቀይ የባዛልት አፈር) ጥልቀት ያለው፣ የተፈረካከሰ (friable) እና የተረጋጋ አወቃቀር ስላለው ለቡና፣ ለእንሰትና ለጥራጥሬ ሰብሎች እጅግ ተስማሚና በስፋት የሚታረስ አፈር ነው።"
+      },
+      {
+        id: 19,
+        lesson: "Section 3.4: Major Soil Types of Ethiopia",
+        question: "What is the major limitation of Vertisols (Black Basaltic Soils) for crop farming despite having excellent nutrients?",
+        options: [
+          "A. Extreme acidity and rocky texture",
+          "B. Severe deficiency in all mineral nutrients",
+          "C. High clay content causing stickiness and poor drainage",
+          "D. Extremely shallow depth on steep mountain cliffs"
+        ],
+        correct: 2,
+        explanationEn: "Vertisols cover about 10% of Ethiopia and possess high nutrient content, but their high clay content makes them sticky when wet and poorly drained, limiting them largely to grazing.",
+        explanationAm: "ቨርቲሶልስ (ጥቁር የባዛልት አፈር) ጥሩ ንጥረ-ነገሮች ቢኖሩትም ከፍተኛ የሸክላ ይዘት ስላለው ሲረጥብ በጣም የሚያጣብቅና ውኃ የማያሳልፍ በመሆኑ ለእርሻ አስቸጋሪ ነው።"
+      },
+      {
+        id: 20,
+        lesson: "Section 3.4: Major Soil Types of Ethiopia",
+        question: "Which soil type is developed from recent Quaternary lava deposits on the rugged terrain of the Shewa and Chercher Highlands?",
+        options: ["A. Fluvisols", "B. Xerosols", "C. Regosols", "D. Cambisols"],
+        correct: 3,
+        explanationEn: "Cambisols are young, shallow soils developed from recent Quaternary lava deposits on rugged and sloping terrains such as the eastern escarpment of the Shewa Plateau and the Chercher Highlands.",
+        explanationAm: "ካምቢሶልስ (Cambisols) በኳተርነሪ ዘመን ከፈሰሰ የእሳተ ገሞራ ላቫ የተፈጠሩ ወጣትና ጥልቀት የሌላቸው አፈሮች ሲሆኑ በሸዋ ፕላቶ ምሥራቃዊ ገደልና በጨርጨር ተራሮች ይገኛሉ።"
+      },
+      {
+        id: 21,
+        lesson: "Section 3.4: Major Soil Types of Ethiopia",
+        question: "Which characteristics define Xerosols in Ethiopia?",
+        options: [
+          "A. Young, shallow soils in arid and semi-arid regions with high salt content and humus deficiency",
+          "B. Mature, deeply leached soils in humid highlands rich in iron and aluminum",
+          "C. Transported river-valley soils covering 10% of Ethiopia with high agricultural potential",
+          "D. Well-developed soils around Lake Tana with balanced wet and dry seasons"
+        ],
+        correct: 0,
+        explanationEn: "Xerosols are young, shallow desert/semi-desert soils with weakly developed profiles, high salt content, and low organic humus; they have limited agricultural value unless irrigated.",
+        explanationAm: "ዜሮሶልስ (Xerosols) በደረቃማና ከፊል-ደረቃማ ቆላማ አካባቢዎች የሚገኙ፣ ከፍተኛ የጨው ይዘት ያላቸውና ብስባሽ የሌላቸው ወጣት አፈሮች ናቸው።"
+      },
+      {
+        id: 22,
+        lesson: "Section 3.4: Major Soil Types of Ethiopia",
+        question: "Which soil type consists of fertile sediments transported by rivers from highlands to lowlands, such as in the lower Awash and Omo valleys?",
+        options: ["A. Lithosols", "B. Fluvisols", "C. Regosols", "D. Vertisols"],
+        correct: 1,
+        explanationEn: "Fluvisols (alluvial soils) are fertile sediments transported by rivers from highlands and deposited in lowlands, river deltas, and lake basins (e.g., lower Awash, Omo, Abbay, and Baro-Akobo).",
+        explanationAm: "ፍሉቪሶልስ (Fluvisols) ወንዞች ከደጋማ ቦታዎች ጠርገው በማምጣት በዝቅተኛ ሸለቆዎች (ለምሳሌ በታችኛው አዋሽና ኦሞ) የሚያከማቹት እጅግ ለም የደለል አፈር ነው።"
+      },
+      {
+        id: 23,
+        lesson: "Section 3.5: Major Mineral Resources",
+        question: "How does the annual production of metallic minerals compare to non-metallic minerals in Ethiopia?",
+        options: [
+          "A. Metallic minerals are extracted on a massive industrial scale, while non-metallic minerals are untouched",
+          "B. Metallic and non-metallic minerals are produced in equal commercial quantities for global export",
+          "C. Non-metallic minerals are produced in greater quantities annually compared to metallic minerals",
+          "D. Neither metallic nor non-metallic minerals are currently extracted anywhere in Ethiopia"
+        ],
+        correct: 2,
+        explanationEn: "In Ethiopia, non-metallic minerals (such as salt, limestone, clay, and silica) are produced in larger quantities annually than metallic minerals, with most mining occurring on a small scale.",
+        explanationAm: "በኢትዮጵያ በየዓመቱ ብረት-ነክ ያልሆኑ ማዕድናት (Non-metallic minerals) ብረት-ነክ ከሆኑ ማዕድናት የበለጠ መጠን ይመረታሉ።"
+      },
+      {
+        id: 24,
+        lesson: "Section 3.5: Major Mineral Resources",
+        question: "In which two principal geological environments is gold found in Ethiopia?",
+        options: [
+          "A. Tertiary basaltic lava flows and Quaternary lacustrine sediments",
+          "B. Mesozoic marine limestone beds and coastal sand dunes",
+          "C. Recent volcanic cinder cones and arid salt plains",
+          "D. Volcanic veins in Precambrian rocks and alluvial deposits"
+        ],
+        correct: 3,
+        explanationEn: "Gold in Ethiopia occurs primarily in two geological settings: primary volcanic veins embedded within Precambrian basement rocks and secondary alluvial (placer) river deposits.",
+        explanationAm: "በኢትዮጵያ ወርቅ በዋናነት በሁለት ዓይነት የጂኦሎጂ አካባቢዎች ይገኛል፤ እነሱም በፕሪካምብሪያን አለቶች ውስጥ በሚገኙ የእሳተ ገሞራ መስመሮች (veins) እና በወንዝ ደለል (alluvial deposits) ውስጥ ነው።"
+      },
+      {
+        id: 25,
+        lesson: "Section 3.5: Major Mineral Resources",
+        question: "Where is Kenticha, a major tantalum-rich area used in manufacturing electronic equipment, located?",
+        options: [
+          "A. Southeast of Shakiso in Adola",
+          "B. Northeast of Yubdo in Wollega",
+          "C. Northern Danakil Depression",
+          "D. Lower Omo River Basin"
+        ],
+        correct: 0,
+        explanationEn: "Kenticha, located 50 km southeast of Shakiso in the Adola belt of southern Ethiopia, is richly endowed with tantalum used in electronics and mobile phone manufacturing.",
+        explanationAm: "ለሞባይል ስልኮችና ለኤሌክትሮኒክስ መሣሪያዎች መሥሪያ የሚያገለግለው ታንታለም በብዛት የሚገኝበት 켄ቲቻ (Kenticha) በአዶላ አካባቢ ከሻኪሶ በስተደቡብ ምሥራቅ 50 ኪ.ሜ ርቀት ላይ ይገኛል።"
+      },
+      {
+        id: 26,
+        lesson: "Section 3.5: Major Mineral Resources",
+        question: "Which Rift Valley lakes are estimated to contain 460 million metric tons of Sodium Carbonate (Soda Ash)?",
+        options: ["A. Tana and Haik", "B. Abijata and Shalla", "C. Ziway and Hawassa", "D. Abbaya and Chamo"],
+        correct: 1,
+        explanationEn: "Geological surveys confirm that Rift Valley lakes such as Abijata and Shalla hold roughly 460 million metric tons of Sodium Carbonate, making them ideal for soda ash production.",
+        explanationAm: "በጂኦሎጂ ጥናቶች መሠረት በስምጥ ሸለቆ ውስጥ የሚገኙት የአብያታ እና የሻላ ሐይቆች 460 ሚሊዮን ሜትሪክ ቶን ሶዲየም ካርቦኔት (Soda Ash) ክምችት ይዘዋል።"
+      },
+      {
+        id: 27,
+        lesson: "Section 3.5: Major Mineral Resources",
+        question: "Which non-metallic mineral serves as a vital raw material for glass-making industries in Ethiopia?",
+        options: ["A. Limestone", "B. Potash", "C. Silica", "D. Lignite coal"],
+        correct: 2,
+        explanationEn: "Silica sand is an essential raw material for glass manufacturing, with significant reserves found in Harer, Shewa, Gondar, Gojjam, Sidamo, Arsi, Tigray, and Wollega.",
+        explanationAm: "ሲሊካ (Silica) ለመስታወት ማምረቻ ኢንዱስትሪዎች ወሳኝ ጥሬ ዕቃ ሲሆን በሐረር፣ በሸዋ፣ በጎንደር፣ በጎጃም፣ በሲዳሞ፣ በአርሲ፣ በትግራይና በወለጋ ክምችቱ ይገኛል።"
+      },
+      {
+        id: 28,
+        lesson: "Section 3.5: Major Mineral Resources",
+        question: "In which region of Ethiopia are reserves of crude oil and natural gas believed to be located?",
+        options: ["A. Lake Tana basin", "B. Semein Massif", "C. Abbay Gorge", "D. Ogaden basin"],
+        correct: 3,
+        explanationEn: "Substantial reserves of natural gas and crude oil are believed to exist in the sedimentary formations of the Ogaden basin in southeastern Ethiopia.",
+        explanationAm: "የድፍድፍ ዘይት እና የተፈጥሮ ጋዝ ክምችቶች በደቡብ ምሥራቅ ኢትዮጵያ በሚገኘው የኦጋዴን ተፋሰስ (Ogaden basin) ውስጥ እንደሚገኙ ይታመናል።"
+      },
+      {
+        id: 29,
+        lesson: "Section 3.6: Biotic Resources of Ethiopia",
+        question: "How are biotic resources categorized within an ecosystem?",
+        options: [
+          "A. Producers (green plants), consumers (animals), and decomposers (bacteria and fungi)",
+          "B. Igneous, sedimentary, and metamorphic components of the Earth's crust",
+          "C. Atmospheric gases, surface water bodies, and mineral deposits",
+          "D. Highland plateaus, rift valley floors, and peripheral desert lowlands"
+        ],
+        correct: 0,
+        explanationEn: "Biotic resources are living organisms in an ecosystem and are sorted into three functional categories: Producers (green plants), Consumers (animals), and Decomposers (bacteria and fungi).",
+        explanationAm: "ሕይወት ያላቸው የተፈጥሮ ሀብቶች (Biotic resources) በሦስት ዋና ዋና ክፍሎች ይመደባሉ፤ እነሱም አምራቾች (አረንጓዴ ዕፅዋት)፣ ተጠቃሚዎች (እንስሳት) እና አብስባሾች (ባክቴሪያና ፈንገስ) ናቸው።"
+      },
+      {
+        id: 30,
+        lesson: "Section 3.6: Biotic Resources of Ethiopia",
+        question: "At what altitudinal range is Afroalpine vegetation found in Ethiopia?",
+        options: [
+          "A. 1500 – 2200 m a.m.s.l.",
+          "B. Above 3300 m a.m.s.l.",
+          "C. 450 – 1500 m a.m.s.l.",
+          "D. 2200 – 2800 m a.m.s.l."
+        ],
+        correct: 1,
+        explanationEn: "Afroalpine (high mountain) vegetation grows at extreme elevations above 3,300 meters above mean sea level (e.g., in the Semein and Bale Mountains), while sub-Afroalpine spans 3,000–3,300 m.",
+        explanationAm: "አፍሮአልፓይን (Afroalpine) የተባለው ከፍተኛ የተራራ ላይ ዕፅዋት የሚበቅለው ከባሕር ወለል በላይ ከ3,300 ሜትር በላይ ከፍታ ባላቸው እንደ ሰሜንና ባሌ ተራሮች ባሉ አካባቢዎች ነው።"
+      },
+      {
+        id: 31,
+        lesson: "Section 3.6: Biotic Resources of Ethiopia",
+        question: "Which two plant species dominate Ethiopia's Afroalpine and sub-Afroalpine vegetation zones?",
+        options: ["A. Sholla and Warka", "B. Tid and Zigba", "C. Gibra and Asta", "D. Woira and Kosso"],
+        correct: 2,
+        explanationEn: "Gibra (Lobelia rhynchopetalum) and Asta (Erica arborea) are the dominant plant species characterizing Ethiopia's Afroalpine and sub-Afroalpine zones.",
+        explanationAm: "ጅብራ (Lobelia rhynchopetalum) እና አስታ (Erica arborea) በኢትዮጵያ አፍሮአልፓይን እና ሰብ-አፍሮአልፓይን አካባቢዎች በብዛት የሚገኙ ዋነኛ ዕፅዋት ናቸው።"
+      },
+      {
+        id: 32,
+        lesson: "Section 3.6: Biotic Resources of Ethiopia",
+        question: "Which sequence correctly arranges Ethiopia's highland forest tree species from the highest altitude down to the lowest altitude?",
+        options: [
+          "A. Woira and Kosso -> Zigba -> Tid -> Kerkha",
+          "B. Tid -> Kerkha -> Woira and Kosso -> Zigba",
+          "C. Zigba -> Tid -> Kerkha -> Woira and Kosso",
+          "D. Kerkha -> Tid -> Zigba -> Woira and Kosso"
+        ],
+        correct: 3,
+        explanationEn: "From highest to lowest elevation within highland forests (1,500–3,300 m): Kerkha grows at 2,800–3,000 m, Tid at 2,200–2,800 m, Zigba at 1,800–2,200 m, and Woira & Kosso at 1,500–1,800 m.",
+        explanationAm: "የደጋ ደን ዛፎች ከከፍተኛ ወደ ዝቅተኛ ከፍታ ሲደረደሩ፡ ቀርከሃ (2800-3000 ሜ)፣ ጽድ (2200-2800 ሜ)፣ ዝግባ (1800-2200 ሜ) እንዲሁም ወይራና ኮሶ (1500-1800 ሜ) ናቸው።"
+      },
+      {
+        id: 33,
+        lesson: "Section 3.6: Biotic Resources of Ethiopia",
+        question: "What are lowland forests growing along the banks of the Awash, Wabe Shebelle, and Genale rivers commonly called?",
+        options: [
+          "A. Gallery or riverine forests",
+          "B. Coniferous alpine forests",
+          "C. Sub-Afroalpine woodland scrubs",
+          "D. Xerophytic thorn scrublands"
+        ],
+        correct: 0,
+        explanationEn: "Lowland forests growing below 1,500 m along the moist banks of rivers like Awash, Wabe Shebelle, and Genale (featuring Sholla and Warka trees) are known as gallery or riverine forests.",
+        explanationAm: "ከ1,500 ሜትር በታች በአዋሽ፣ በዋቢ ሸበሌና በገናሌ ወንዞች ዳርቻ እርጥበት ተከትለው የሚበቅሉ ቆላማ ደኖች የወንዝ ዳር ደኖች (Gallery/riverine forests) ይባላሉ።"
+      },
+      {
+        id: 34,
+        lesson: "Section 3.6: Biotic Resources of Ethiopia",
+        question: "Which vegetation type consists of grass mixed with scattered acacia trees at elevations of 250–2300 m a.m.s.l. and is found around Lakes Ziway, Langano, and Hawassa?",
+        options: [
+          "A. Afroalpine tussock grassland",
+          "B. Savanna woodland",
+          "C. Moist evergreen montane forest",
+          "D. Barren desert scrubland"
+        ],
+        correct: 1,
+        explanationEn: "Savanna woodlands consist of grasses mixed with scattered acacia and deciduous trees between 250 and 2,300 m elevation, notably in the Rift Valley around Lakes Ziway, Langano, Abijata, and Hawassa.",
+        explanationAm: "የሳቫና ቁጥቋጦና ሳር ምድር (Savanna woodland) ከ250 እስከ 2300 ሜትር ከፍታ ላይ በተለይም በዝዋይ፣ ላንጋኖና ሐዋሳ ሐይቆች አካባቢ የሚገኝ ሳርና የተበታተኑ የግራር ዛፎች ያሉበት ሥፍራ ነው።"
+      },
+      {
+        id: 35,
+        lesson: "Section 3.6: Biotic Resources of Ethiopia",
+        question: "What term describes drought-resisting plants such as short acacia, thorn bushes, and succulents found in Ethiopia's semi-desert and desert regions?",
+        options: ["A. Hydrophytes", "B. Epiphytes", "C. Xerophytes", "D. Mesophytes"],
+        correct: 2,
+        explanationEn: "Xerophytes are drought-resistant plants adapted to arid environments with annual rainfall below 600 mm, such as Afar and Ogaden lowlands.",
+        explanationAm: "ዜሮፋይትስ (Xerophytes) ድርቅን መቋቋም የሚችሉ እንደ አጭር ግራር፣ እሾሃማ ቁጥቋጦዎችና ውኃ የሚያጠራቅሙ ዕፅዋት ሲሆኑ በበረሃማና ከፊል-በረሃማ አካባቢዎች ይገኛሉ።"
+      },
+      {
+        id: 36,
+        lesson: "Section 3.6: Biotic Resources of Ethiopia",
+        question: "Approximately how many mammal and bird species are endemic to Ethiopia?",
+        options: [
+          "A. 277 mammals and 862 birds",
+          "B. 63 mammals and 201 birds",
+          "C. 15 mammals and 40 birds",
+          "D. 7 mammals and 25 birds"
+        ],
+        correct: 3,
+        explanationEn: "Out of Ethiopia's 277 mammal species and 862 bird species, 7 species of mammals and 25 species of birds are endemic (found nowhere else in the world).",
+        explanationAm: "በኢትዮጵያ ከሚገኙት 277 የአጥቢ እንስሳትና 862 የአዕዋፍ ዝርያዎች መካከል 7 የአጥቢ እንስሳት እና 25 የአዕዋፍ ዝርያዎች በኢትዮጵያ ብቻ የሚገኙ ብርቅዬ (Endemic) ናቸው።"
+      },
+      {
+        id: 37,
+        lesson: "Section 3.6: Biotic Resources of Ethiopia",
+        question: "Which category of Ethiopian wild animals includes tree-climbing species such as the colobus monkey, apes, and baboons found mostly in rainforest regions?",
+        options: ["A. Arboreals", "B. Aquatic animals", "C. Game carnivores", "D. Migratory birds"],
+        correct: 0,
+        explanationEn: "Arboreals are tree-dwelling and tree-climbing animals—such as the colobus monkey, apes, and baboons—predominantly inhabiting Ethiopia's rainforests.",
+        explanationAm: "አርቦሪያልስ (Arboreals) በዛፍ ላይ የሚኖሩና ዛፍ የሚወጡ እንደ ጉሬዛ፣ ዝንጀሮና ጦጣ ያሉ በጥቅጥቅ ደኖች ውስጥ የሚገኙ የዱር እንስሳት ምድብ ናቸው።"
+      },
+      {
+        id: 38,
+        lesson: "Section 3.6: Biotic Resources of Ethiopia",
+        question: "Which endemic wild animal of Ethiopia is found exclusively in the Semein highlands and is locally known as a wild goat?",
+        options: ["A. Mountain Nyala", "B. Walia Ibex", "C. Swayne's Hartebeest", "D. Wild Ass"],
+        correct: 1,
+        explanationEn: "The Walia Ibex, locally referred to as a wild goat, is an endangered endemic mammal found exclusively in the cliffs of the Semein Mountains.",
+        explanationAm: "ዋልያ (Walia Ibex) በሰሜን ተራሮች አካባቢ ብቻ የሚገኝ በኢትዮጵያ ብቻ የሚኖር ብርቅዬ የዱር እንስሳ ነው።"
+      },
+      {
+        id: 39,
+        lesson: "Section 3.6: Biotic Resources of Ethiopia",
+        question: "Where is Swayne's Hartebeest ('Korkay'), an endemic mammal of Ethiopia, primarily found?",
+        options: [
+          "A. Semein Mountains National Park",
+          "B. Bale Mountains National Park",
+          "C. Nechsar Park and Sankalle Sanctuary",
+          "D. Afar and Danakil Depression"
+        ],
+        correct: 2,
+        explanationEn: "Swayne's Hartebeest (locally known as 'Korkay') is an endemic antelope species protected primarily in Nechsar National Park and the Sankalle Swayne's Hartebeest Sanctuary.",
+        explanationAm: "ቆርኬ (Swayne's Hartebeest) በኢትዮጵያ ብቻ የሚገኝ ብርቅዬ እንስሳ ሲሆን በዋናነት በነጭ ሳር ብሔራዊ ፓርክ እና በሰንቀሌ የቆርኬዎች መጠለያ ውስጥ ይገኛል።"
+      },
+      {
+        id: 40,
+        lesson: "Section 3.6: Biotic Resources of Ethiopia",
+        question: "Which pairing correctly matches an endemic Ethiopian wild animal with its natural habitat?",
+        options: [
+          "A. Gelada Baboon – Afar and Southeast Lowlands",
+          "B. Wild Ass – Semein and Bale Highlands",
+          "C. Mountain Nyala – Nechsar Park and Lake Chamo",
+          "D. Menilik's Bushbuck ('Dikula') – Shewan and Bale Highlands"
+        ],
+        correct: 3,
+        explanationEn: "Menilik's Bushbuck ('Dikula') inhabits the Shewan and Bale highlands (while Gelada Baboon lives in Semein, Mountain Nyala in Bale, and Wild Ass in Afar/Southeast lowlands).",
+        explanationAm: "የምኒልክ ድኩላ (Menilik's Bushbuck) በሸዋ እና በባሌ ደጋማ አካባቢዎች የሚገኝ ሲሆን ጭላዳ ዝንጀሮ በሰሜን ተራሮች፣ ደጋ አጋዘን በባሌ ተራሮች እንዲሁም የዱር አህያ በአፋርና ደቡብ ምሥራቅ ቆላማ አካባቢዎች ይገኛሉ።"
+      }
+    ];
+
+    // Application State
+    let studentName = "";
+    let studentId = "";
+    let currentIndex = 0;
+    let userAnswers = new Array(quizData.length).fill(null);
+    let skippedStatus = new Array(quizData.length).fill(false);
+    let teacherRecords = [];
+
+    // Dedicated Narrator State (British Female Voice)
+    let narratorEnabled = true;
+    let britishFemaleVoice = null;
+
+    function initBritishFemaleVoice() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      const preferredNames = [
+        'Google UK English Female',
+        'Microsoft Libby Online (Natural) - English (United Kingdom)',
+        'Microsoft Sonia Online (Natural) - English (United Kingdom)',
+        'Microsoft Hazel - English (United Kingdom)',
+        'Microsoft Susan - English (United Kingdom)',
+        'Hazel',
+        'Serena',
+        'Kate',
+        'Stephanie',
+        'Fiona'
+      ];
+
+      for (const name of preferredNames) {
+        const match = voices.find(v => v.name.includes(name));
+        if (match) {
+          britishFemaleVoice = match;
+          break;
+        }
+      }
+
+      if (!britishFemaleVoice) {
+        britishFemaleVoice = voices.find(v =>
+          (v.lang === 'en-GB' || v.lang === 'en_GB') &&
+          !/(male|daniel|george|ryan|arthur|oliver)/i.test(v.name)
+        ) || voices.find(v => v.lang === 'en-GB' || v.lang === 'en_GB') || voices[0];
+      }
+
+      const label = document.getElementById('selectedVoiceLabel');
+      if (label && britishFemaleVoice) {
+        label.textContent = britishFemaleVoice.name;
+      }
+    }
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = initBritishFemaleVoice;
+      initBritishFemaleVoice();
+    }
+
+    function speakText(text) {
+      if (!narratorEnabled || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      if (!britishFemaleVoice) initBritishFemaleVoice();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      if (britishFemaleVoice) {
+        utterance.voice = britishFemaleVoice;
+      }
+      utterance.lang = 'en-GB';
+      utterance.rate = 0.98;
+      utterance.pitch = 1.08;
+
+      const toggleBtn = document.getElementById('narratorToggleBtn');
+      utterance.onstart = () => toggleBtn.classList.add('speaking-ring');
+      utterance.onend = () => toggleBtn.classList.remove('speaking-ring');
+      utterance.onerror = () => toggleBtn.classList.remove('speaking-ring');
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function toggleNarratorAuto() {
+      narratorEnabled = !narratorEnabled;
+      const btn = document.getElementById('narratorToggleBtn');
+      const statusText = document.getElementById('narratorStatusText');
+      if (narratorEnabled) {
+        btn.classList.remove('bg-slate-300', 'text-slate-700');
+        btn.classList.add('bg-emerald-600', 'text-white');
+        statusText.textContent = 'ON';
+        speakText("British narrator activated.");
+      } else {
+        window.speechSynthesis.cancel();
+        btn.classList.remove('bg-emerald-600', 'text-white', 'speaking-ring');
+        btn.classList.add('bg-slate-300', 'text-slate-700');
+        statusText.textContent = 'OFF';
+      }
+    }
+
+    function testNarratorVoice() {
+      const prev = narratorEnabled;
+      narratorEnabled = true;
+      speakText("Hello! Welcome to Grade 9 Geography, Unit Three: Natural Resource Base of Ethiopia. I will be your dedicated narrator today.");
+      narratorEnabled = prev;
+    }
+
+    function readCurrentQuestion() {
+      const item = quizData[currentIndex];
+      const cleanOptions = item.options.map(opt => opt.replace(/^([A-D])\.\s*/, 'Option $1: ')).join('. ');
+      const textToRead = `Question ${item.id}. ${item.question}. ${cleanOptions}`;
+      const prev = narratorEnabled;
+      narratorEnabled = true;
+      speakText(textToRead);
+      narratorEnabled = prev;
+    }
+
+    function narrateCurrentContext() {
+      if (!document.getElementById('welcomeSection').classList.contains('hidden')) {
+        testNarratorVoice();
+      } else if (!document.getElementById('quizSection').classList.contains('hidden')) {
+        readCurrentQuestion();
+      } else if (!document.getElementById('resultsSection').classList.contains('hidden')) {
+        const score = calculateScore();
+        const prev = narratorEnabled;
+        narratorEnabled = true;
+        speakText(`Assessment complete for ${studentName}. You scored ${score} out of 40.`);
+        narratorEnabled = prev;
+      }
+    }
+
+    // Custom Inline Alert Banner
+    function showAlert(title, message, type = 'error') {
+      const box = document.getElementById('customAlert');
+      const titleEl = document.getElementById('customAlertTitle');
+      const msgEl = document.getElementById('customAlertMsg');
+      const iconEl = document.getElementById('customAlertIcon');
+
+      box.className = 'mb-6 rounded-2xl border p-4 flex items-start justify-between gap-3 transition-all shadow-sm';
+      if (type === 'error') {
+        box.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+        iconEl.innerHTML = `<svg class="w-5 h-5 text-rose-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+      } else if (type === 'success') {
+        box.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+        iconEl.innerHTML = `<svg class="w-5 h-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+      } else {
+        box.classList.add('bg-teal-50', 'border-teal-200', 'text-teal-900');
+        iconEl.innerHTML = `<svg class="w-5 h-5 text-teal-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+      }
+
+      titleEl.textContent = title;
+      msgEl.textContent = message;
+      box.classList.remove('hidden');
+    }
+
+    function hideAlert() {
+      document.getElementById('customAlert').classList.add('hidden');
+    }
+
+    // Start Quiz Validation & Initialization
+    function startQuiz() {
+      const nameVal = document.getElementById('studentNameInput').value.trim();
+      const idVal = document.getElementById('studentIdInput').value.trim();
+
+      if (!nameVal || !idVal) {
+        showAlert(
+          "Identification Required",
+          "Please enter both your Full Name and Student ID Number before starting the quiz.",
+          "error"
+        );
+        speakText("Please enter both your full name and student ID number before starting the quiz.");
+        return;
+      }
+
+      hideAlert();
+      studentName = nameVal;
+      studentId = idVal;
+
+      document.getElementById('displayStudentName').textContent = studentName;
+      document.getElementById('displayStudentId').textContent = `ID: ${studentId}`;
+
+      document.getElementById('welcomeSection').classList.add('hidden');
+      document.getElementById('quizSection').classList.remove('hidden');
+
+      buildNavigatorGrid();
+      renderQuestion(0, true);
+    }
+
+    // Build 40-Button Navigator Grid
+    function buildNavigatorGrid() {
+      const grid = document.getElementById('questionNavGrid');
+      grid.innerHTML = '';
+      quizData.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.id = `nav-pill-${idx}`;
+        btn.textContent = item.id;
+        btn.onclick = () => renderQuestion(idx, true);
+        btn.className = 'h-7 rounded-lg text-xs font-bold border transition-all flex items-center justify-center';
+        grid.appendChild(btn);
+      });
+      updateNavigatorStyles();
+    }
+
+    function updateNavigatorStyles() {
+      quizData.forEach((item, idx) => {
+        const btn = document.getElementById(`nav-pill-${idx}`);
+        if (!btn) return;
+        btn.className = 'h-7 rounded-lg text-xs font-bold border transition-all flex items-center justify-center ';
+
+        if (userAnswers[idx] !== null) {
+          if (userAnswers[idx] === item.correct) {
+            btn.className += 'bg-emerald-500 text-white border-emerald-600';
+          } else {
+            btn.className += 'bg-rose-500 text-white border-rose-600';
+          }
+        } else if (skippedStatus[idx]) {
+          btn.className += 'bg-amber-400 text-slate-900 border-amber-500';
+        } else {
+          btn.className += 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
+        }
+
+        if (idx === currentIndex) {
+          btn.className += ' ring-2 ring-emerald-600 ring-offset-1 scale-105';
+        }
+      });
+    }
+
+    // Determine whether options are short (single row) or long (two rows)
+    function areOptionsShort(options) {
+      const maxLen = Math.max(...options.map(o => o.length));
+      const totalLen = options.reduce((sum, o) => sum + o.length, 0);
+      return maxLen <= 24 && totalLen <= 88;
+    }
+
+    // Render Question at given index
+    function renderQuestion(index, shouldNarrate = false) {
+      currentIndex = index;
+      const item = quizData[index];
+      const chosen = userAnswers[index];
+      const isLocked = chosen !== null;
+
+      document.getElementById('questionNumberBadge').textContent = `Question ${item.id} of ${quizData.length}`;
+      document.getElementById('lessonTagBadge').textContent = item.lesson;
+      document.getElementById('questionText').textContent = item.question;
+
+      const lockBadge = document.getElementById('lockStatusBadge');
+      if (isLocked) {
+        lockBadge.classList.remove('hidden');
+        lockBadge.classList.add('inline-flex');
+      } else {
+        lockBadge.classList.add('hidden');
+        lockBadge.classList.remove('inline-flex');
+      }
+
+      const answeredCount = userAnswers.filter(a => a !== null).length;
+      const currentScore = calculateScore();
+      document.getElementById('liveScoreCounter').textContent = currentScore;
+      document.getElementById('answeredCounter').textContent = answeredCount;
+      document.getElementById('progressBarFill').style.width = `${((index + 1) / quizData.length) * 100}%`;
+
+      // Render Clickable Option Buttons (1-row 4-col for short options, 2-row 2-col for long options)
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+
+      if (areOptionsShort(item.options)) {
+        optionsContainer.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3';
+      } else {
+        optionsContainer.className = 'grid grid-cols-1 md:grid-cols-2 gap-3.5';
+      }
+
+      item.options.forEach((optText, optIdx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = isLocked;
+        btn.onclick = () => handleOptionSelect(optIdx);
+
+        const match = optText.match(/^([A-D])\.\s*(.*)$/);
+        const letter = match ? match[1] : String.fromCharCode(65 + optIdx);
+        const label = match ? match[2] : optText;
+
+        let baseClasses = 'group text-left p-4 rounded-2xl border-2 transition-all flex items-start gap-3.5 ';
+        let badgeClasses = 'w-8 h-8 rounded-xl font-bold text-sm flex items-center justify-center shrink-0 transition-colors ';
+
+        if (!isLocked) {
+          baseClasses += 'bg-white border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/40 cursor-pointer shadow-sm active:scale-[0.99]';
+          badgeClasses += 'bg-slate-100 text-slate-700 group-hover:bg-emerald-600 group-hover:text-white';
+        } else {
+          if (optIdx === item.correct) {
+            baseClasses += 'bg-emerald-50 border-emerald-500 text-emerald-950 shadow-sm cursor-not-allowed';
+            badgeClasses += 'bg-emerald-600 text-white';
+          } else if (optIdx === chosen && chosen !== item.correct) {
+            baseClasses += 'bg-rose-50 border-rose-500 text-rose-950 cursor-not-allowed';
+            badgeClasses += 'bg-rose-600 text-white';
+          } else {
+            baseClasses += 'bg-slate-50/70 border-slate-200 text-slate-400 opacity-75 cursor-not-allowed';
+            badgeClasses += 'bg-slate-200 text-slate-500';
+          }
+        }
+
+        btn.className = baseClasses;
+        btn.innerHTML = `
+          <span class="${badgeClasses}">${letter}</span>
+          <span class="text-sm sm:text-base font-medium leading-snug pt-1 flex-1">${label}</span>
+          ${isLocked && optIdx === item.correct ? `
+            <span class="shrink-0 mt-1 text-emerald-600" title="Correct Answer">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            </span>` : ''}
+          ${isLocked && optIdx === chosen && chosen !== item.correct ? `
+            <span class="shrink-0 mt-1 text-rose-600" title="Your Incorrect Choice">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </span>` : ''}
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      // Instant Feedback & Bilingual Explanation Display
+      const feedbackBox = document.getElementById('feedbackBox');
+      if (isLocked) {
+        const isCorrect = chosen === item.correct;
+        feedbackBox.classList.remove('hidden', 'bg-emerald-50/70', 'border-emerald-300', 'bg-rose-50/70', 'border-rose-300');
+
+        const fIcon = document.getElementById('feedbackIcon');
+        const fHead = document.getElementById('feedbackHeading');
+        const fSub = document.getElementById('feedbackSubheading');
+
+        if (isCorrect) {
+          feedbackBox.classList.add('bg-emerald-50/70', 'border-emerald-300');
+          fIcon.className = 'w-8 h-8 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5';
+          fIcon.innerHTML = `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+          fHead.className = 'text-base sm:text-lg font-extrabold text-emerald-900';
+          fHead.textContent = 'Correct! Well done.';
+          fSub.className = 'text-xs sm:text-sm font-medium text-emerald-700 mt-0.5';
+          fSub.textContent = `You selected ${item.options[chosen]}. Your response is locked.`;
+        } else {
+          feedbackBox.classList.add('bg-rose-50/70', 'border-rose-300');
+          fIcon.className = 'w-8 h-8 rounded-full bg-rose-600 text-white flex items-center justify-center shrink-0 mt-0.5';
+          fIcon.innerHTML = `<svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>`;
+          fHead.className = 'text-base sm:text-lg font-extrabold text-rose-900';
+          fHead.textContent = 'Incorrect Selection';
+          fSub.className = 'text-xs sm:text-sm font-semibold text-rose-800 mt-0.5';
+          fSub.textContent = `You chose ${item.options[chosen]}. The correct answer is ${item.options[item.correct]}.`;
+        }
+
+        document.getElementById('explanationEnglish').textContent = item.explanationEn;
+        document.getElementById('explanationAmharic').textContent = item.explanationAm;
+      } else {
+        feedbackBox.classList.add('hidden');
+      }
+
+      // Navigation Button States
+      document.getElementById('backBtn').disabled = index === 0;
+      const nextBtn = document.getElementById('nextBtn');
+      const skipBtn = document.getElementById('skipBtn');
+
+      if (index === quizData.length - 1) {
+        nextBtn.classList.add('hidden');
+        skipBtn.classList.add('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        if (isLocked) {
+          skipBtn.classList.add('hidden');
+        } else {
+          skipBtn.classList.remove('hidden');
+        }
+      }
+
+      updateNavigatorStyles();
+
+      if (shouldNarrate && narratorEnabled) {
+        const cleanOptions = item.options.map(opt => opt.replace(/^([A-D])\.\s*/, 'Option $1: ')).join('. ');
+        speakText(`Question ${item.id}. ${item.question}. ${cleanOptions}`);
+      }
+    }
+
+    // Handle Option Selection (Irreversible Lock + Instant Feedback + British Narration)
+    function handleOptionSelect(selectedOptIdx) {
+      if (userAnswers[currentIndex] !== null) return;
+
+      userAnswers[currentIndex] = selectedOptIdx;
+      skippedStatus[currentIndex] = false;
+
+      renderQuestion(currentIndex, false);
+
+      const item = quizData[currentIndex];
+      const isCorrect = selectedOptIdx === item.correct;
+      const correctLabel = item.options[item.correct].replace(/^([A-D])\.\s*/, 'Option $1, ');
+
+      if (narratorEnabled) {
+        if (isCorrect) {
+          speakText(`Correct! ${item.explanationEn}`);
+        } else {
+          speakText(`Incorrect. The correct answer is ${correctLabel}. ${item.explanationEn}`);
+        }
+      }
+    }
+
+    function goPrevious() {
+      if (currentIndex > 0) {
+        renderQuestion(currentIndex - 1, true);
+      }
+    }
+
+    function goNext() {
+      if (currentIndex < quizData.length - 1) {
+        renderQuestion(currentIndex + 1, true);
+      }
+    }
+
+    function skipQuestion() {
+      if (userAnswers[currentIndex] === null) {
+        skippedStatus[currentIndex] = true;
+      }
+      if (currentIndex < quizData.length - 1) {
+        renderQuestion(currentIndex + 1, true);
+      }
+    }
+
+    function calculateScore() {
+      let score = 0;
+      quizData.forEach((item, idx) => {
+        if (userAnswers[idx] === item.correct) score++;
+      });
+      return score;
+    }
+
+    function getLetterGrade(percent) {
+      if (percent >= 90) return "A (Excellent)";
+      if (percent >= 80) return "B (Very Good)";
+      if (percent >= 70) return "C (Satisfactory)";
+      if (percent >= 50) return "D (Pass)";
+      return "F (Needs Review)";
+    }
+
+    // Submit Quiz & Populate Teacher Dashboard + Review
+    function submitQuiz() {
+      const score = calculateScore();
+      const total = quizData.length;
+      const percent = Math.round((score / total) * 100);
+      const unansweredCount = userAnswers.filter(a => a === null).length;
+      const gradeLabel = getLetterGrade(percent);
+      const timestamp = new Date().toLocaleString();
+
+      teacherRecords.unshift({
+        name: studentName,
+        id: studentId,
+        score: score,
+        total: total,
+        percent: percent,
+        grade: gradeLabel,
+        timestamp: timestamp
+      });
+
+      document.getElementById('resultStudentBanner').textContent = `${studentName} — Final Results`;
+      document.getElementById('resultIdBanner').textContent = `Student ID: ${studentId} • Submitted on ${timestamp}`;
+      document.getElementById('finalScoreText').textContent = `${score} / ${total}`;
+      document.getElementById('finalPercentText').textContent = `${percent}%`;
+      document.getElementById('finalGradeText').textContent = gradeLabel;
+      document.getElementById('finalSkippedText').textContent = unansweredCount;
+
+      const reviewContainer = document.getElementById('reviewListContainer');
+      reviewContainer.innerHTML = '';
+      quizData.forEach((item, idx) => {
+        const chosen = userAnswers[idx];
+        const isCorrect = chosen === item.correct;
+        const statusBadge = chosen === null
+          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Unanswered</span>`
+          : isCorrect
+            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Correct (+1)</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800">Incorrect (0)</span>`;
+
+        const card = document.createElement('div');
+        card.className = `rounded-2xl border p-5 ${isCorrect ? 'border-emerald-200 bg-emerald-50/30' : chosen === null ? 'border-amber-200 bg-amber-50/30' : 'border-rose-200 bg-rose-50/30'}`;
+        card.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-bold text-teal-700">Question ${item.id} • ${item.lesson}</span>
+            ${statusBadge}
+          </div>
+          <p class="font-bold text-slate-900 text-sm sm:text-base mb-3">${item.question}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm mb-3">
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+              <span class="text-slate-500 font-semibold">Your Answer:</span>
+              <span class="font-bold ${isCorrect ? 'text-emerald-700' : 'text-rose-700'} ml-1">
+                ${chosen !== null ? item.options[chosen] : 'Not Answered'}
+              </span>
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+              <span class="text-emerald-800 font-semibold">Correct Answer:</span>
+              <span class="font-bold text-emerald-900 ml-1">${item.options[item.correct]}</span>
+            </div>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-700 bg-white/90 p-3 rounded-xl border border-slate-200/80 space-y-1.5">
+            <p><strong class="text-teal-700">EN:</strong> ${item.explanationEn}</p>
+            <p class="amharic-text"><strong class="text-emerald-700">አማርኛ:</strong> ${item.explanationAm}</p>
+          </div>
+        `;
+        reviewContainer.appendChild(card);
+      });
+
+      document.getElementById('quizSection').classList.add('hidden');
+      document.getElementById('resultsSection').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      speakText(`Congratulations ${studentName}. You have submitted your Grade 9 Geography assessment. Your final score is ${score} out of 40, which is ${percent} percent.`);
+    }
+
+    // Email Score Feature to mesayferedegn2@gmail.com
+    function buildEmailBody() {
+      const score = calculateScore();
+      const total = quizData.length;
+      const percent = Math.round((score / total) * 100);
+      const grade = getLetterGrade(percent);
+      const unanswered = userAnswers.filter(a => a === null).length;
+
+      let lines = [
+        "GRADE 9 GEOGRAPHY - UNIT THREE ASSESSMENT RESULT",
+        "========================================================",
+        `Student Full Name : ${studentName}`,
+        `Student ID Number : ${studentId}`,
+        `Final Score       : ${score} / ${total} (${percent}%)`,
+        `Grade Evaluation  : ${grade}`,
+        `Unanswered Items  : ${unanswered}`,
+        `Submission Date   : ${new Date().toLocaleString()}`,
+        "========================================================",
+        "ITEM-BY-ITEM SUMMARY:"
+      ];
+
+      quizData.forEach((item, idx) => {
+        const chosen = userAnswers[idx];
+        const chosenLetter = chosen !== null ? String.fromCharCode(65 + chosen) : "Skipped";
+        const correctLetter = String.fromCharCode(65 + item.correct);
+        const mark = chosen === item.correct ? "[CORRECT]" : "[WRONG]";
+        lines.push(`Q${item.id}: Selected = ${chosenLetter} | Correct = ${correctLetter} ${mark}`);
+      });
+
+      return lines.join("\n");
+    }
+
+    function sendScoreViaEmail() {
+      const recipient = "mesayferedegn2@gmail.com";
+      const score = calculateScore();
+      const percent = Math.round((score / quizData.length) * 100);
+      const subject = encodeURIComponent(`Grade 9 Geography Unit 3 Quiz Score - ${studentName} (ID: ${studentId}) - ${score}/40 (${percent}%)`);
+      const body = encodeURIComponent(buildEmailBody());
+
+      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+      showAlert(
+        "Email Client Opened",
+        `Your score report has been prepared for ${recipient}. Please click 'Send' in your email application to complete delivery.`,
+        "success"
+      );
+    }
+
+    function copyReportToClipboard() {
+      const text = buildEmailBody();
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+
+      showAlert(
+        "Copied to Clipboard",
+        "Your complete score summary has been copied. You can paste it directly into an email to mesayferedegn2@gmail.com.",
+        "success"
+      );
+    }
+
+    // Teacher Dashboard Modal Controls
+    function openTeacherModal() {
+      renderTeacherDashboard();
+      document.getElementById('teacherModal').classList.remove('hidden');
+    }
+
+    function closeTeacherModal() {
+      document.getElementById('teacherModal').classList.add('hidden');
+    }
+
+    function renderTeacherDashboard() {
+      const tbody = document.getElementById('teacherTableBody');
+      tbody.innerHTML = '';
+
+      document.getElementById('dashTotalStudents').textContent = teacherRecords.length;
+
+      if (teacherRecords.length === 0) {
+        document.getElementById('dashAvgScore').textContent = '0%';
+        document.getElementById('dashHighScore').textContent = '0 / 40';
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 px-4 text-center text-slate-400 text-sm">
+              No student submissions recorded yet in this session. Complete and submit the quiz to populate student results.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      const avg = Math.round(teacherRecords.reduce((acc, r) => acc + r.percent, 0) / teacherRecords.length);
+      const high = Math.max(...teacherRecords.map(r => r.score));
+      document.getElementById('dashAvgScore').textContent = `${avg}%`;
+      document.getElementById('dashHighScore').textContent = `${high} / 40`;
+
+      teacherRecords.forEach((rec, i) => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50';
+        tr.innerHTML = `
+          <td class="py-3 px-4 font-semibold text-slate-500">${i + 1}</td>
+          <td class="py-3 px-4 font-bold text-slate-900">${rec.name}</td>
+          <td class="py-3 px-4 font-mono text-xs text-teal-700 font-semibold">${rec.id}</td>
+          <td class="py-3 px-4 font-bold text-slate-800">${rec.score} / ${rec.total}</td>
+          <td class="py-3 px-4 font-bold ${rec.percent >= 50 ? 'text-emerald-600' : 'text-rose-600'}">${rec.percent}%</td>
+          <td class="py-3 px-4">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${rec.percent >= 50 ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+              ${rec.grade}
+            </span>
+          </td>
+          <td class="py-3 px-4 text-xs text-slate-500">${rec.timestamp}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function exportTeacherCSV() {
+      if (teacherRecords.length === 0) {
+        showAlert("No Records to Export", "There are currently no submitted student scores to export.", "info");
+        return;
+      }
+      const headers = ["No", "Full Name", "ID Number", "Score", "Total", "Percentage", "Grade", "Timestamp"];
+      const rows = teacherRecords.map((r, i) => [
+        i + 1, `"${r.name}"`, `"${r.id}"`, r.score, r.total, `${r.percent}%`, `"${r.grade}"`, `"${r.timestamp}"`
+      ]);
+      const csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(e => e.join(","))].join("\n");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "Grade9_Geography_Unit3_Results.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // Reset for a new student attempt while preserving Teacher Dashboard history
+    function restartQuiz() {
+      window.speechSynthesis.cancel();
+      studentName = "";
+      studentId = "";
+      currentIndex = 0;
+      userAnswers = new Array(quizData.length).fill(null);
+      skippedStatus = new Array(quizData.length).fill(false);
+
+      document.getElementById('studentNameInput').value = "";
+      document.getElementById('studentIdInput').value = "";
+      hideAlert();
+
+      document.getElementById('resultsSection').classList.add('hidden');
+      document.getElementById('quizSection').classList.add('hidden');
+      document.getElementById('welcomeSection').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
